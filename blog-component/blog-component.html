@@ -1,0 +1,44 @@
+<div class="blog-container">
+  @for (post of posts; track post.titulo) {
+  <div class="blog-post">
+    <h2>{{ post.titulo }}</h2>
+    <p class="post-meta">
+      Por <strong>{{ post.autor }}</strong> em {{ post.data | date:'mediumDate' }}
+    </p>
+
+    <div class="post-content">
+      <p>{{ post.conteudo }}</p>
+    </div>
+
+    <div class="post-actions">
+      <span class="likes">
+        <button (click)="curtir($index)">Curtir</button>
+        <span>{{ post.curtidas }}</span> curtidas
+      </span>
+    </div>
+
+    <div class="comments-section">
+      <h3>Comentários</h3>
+      @for (comentario of post.comentarios; track comentario.texto) {
+      <div class="comment">
+        <p><strong>{{ comentario.autor }}:</strong> {{ comentario.texto }}</p>
+      </div>
+      } @empty {
+      <p class="no-comments">Nenhum comentário ainda.</p>
+      }
+
+      <div class="add-comment">
+        <input
+          type="text"
+          placeholder="Adicionar um comentário..."
+          #comentarioTexto
+          (keyup.enter)="adicionarComentario($index, comentarioTexto.value); comentarioTexto.value = ''"
+        />
+        <button (click)="adicionarComentario($index, comentarioTexto.value); comentarioTexto.value = ''">
+          Comentar
+        </button>
+      </div>
+    </div>
+  </div>
+  }
+</div>
